@@ -10,6 +10,7 @@ import "./App.css";
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("unknown");
+  const [tick, setTick] = useState("unknown");
 
   return (
     <>
@@ -47,12 +48,23 @@ function App() {
         <button
           onClick={() => {
             fetch("/api/")
-              .then((res) => res.json() as Promise<{ name: string }>)
+              .then((res) => { console.log(res); return res.json() as Promise<{ name: string }>})
               .then((data) => setName(data.name));
           }}
           aria-label="get name"
         >
           Name from API is: {name}
+        </button>
+        <button
+          onClick={() => {
+            fetch("/api/testModel/state")
+              .then((res) => { console.log(res); return res.json() as Promise<{ result: string }>})
+              .then((data) => {console.log(data);setTick(data.result as string)})
+              .catch((err) => {console.log(err); setTick("error")});
+          }}
+          aria-label="get name"
+        >
+          Name from Tick is: {tick}
         </button>
         <p>
           Edit <code>worker/index.ts</code> to change the name
